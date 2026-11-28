@@ -2,7 +2,7 @@
 
 A recorded replay of [argus-retina](https://github.com/smk762/argus-retina), the Argus suite's detector servers: six
 images through all eight servers of a published release, shown with the request and the response of every call. It is a
-static page. No model runs while you browse.
+static page, at <https://retina.dragonhound.dev>. No model runs while you browse.
 
 The point it makes: retina only senses. Each server returns scores, boxes, a manifest or a verdict against a policy the
 caller wrote. The second half of the page works out, in the browser, what curator and proof each make of the same
@@ -74,7 +74,12 @@ says about them.
 
 [pages.yml](.github/workflows/pages.yml) builds `out/` and uploads it to Cloudflare Pages on a push to `main`. It needs
 the repo secrets `CLOUDFLARE_API_TOKEN` (Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`, and the Pages project created once:
-`npx wrangler pages project create argus-retina-demo --production-branch main`.
+`npx wrangler@3.114.0 pages project create argus-retina-demo --production-branch main`. Wrangler 4 hands that command
+to Workers and fails with "Missing entry-point"; the deploy itself runs wrangler 3 through `wrangler-action@v3`.
+
+The page is served at <https://retina.dragonhound.dev>. That domain is attached under the project's Custom domains,
+with a proxied CNAME `retina` → `argus-retina-demo.pages.dev` in the dragonhound.dev zone. The zone has a wildcard
+record, so a name without its own CNAME resolves somewhere else.
 
 ## Licence
 
