@@ -235,9 +235,11 @@ function pretty(value, full, depth = 0, seen = { folded: false }) {
 
 function showCall(call, server) {
   const h = server.health;
+  const timing = `${call.status} · ${call.elapsed_ms} ms`;
   $("server").replaceChildren(code(server.image), ` · ${h.detector} on the ${h.device === "gpu" ? "GPU" : "CPU"} · model `, code(String(h.model)));
   $("request").textContent = requestText(call.request);
-  $("status").textContent = `${call.status} · ${call.elapsed_ms} ms`;
+  $("status").textContent = timing;
+  $("status-chip").textContent = timing;
   const seen = { folded: false };
   const folded = pretty(call.response, false, 0, seen);
   $("full-row").hidden = !seen.folded;
@@ -265,6 +267,7 @@ function render() {
     picture.alt = image.alt;
     picture.width = image.width;
     picture.height = image.height;
+    $("thumbs").querySelector(`[data-id="${image.id}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   drawOverlay(image, name);
   const s = image.source;
@@ -339,14 +342,19 @@ function renderRules() {
       select({ image: image.id });
       $("stage").focus();
     });
+    const cell = (label, props, ...children) => {
+      const td = el("td", props, ...children);
+      td.dataset.label = label;
+      return td;
+    };
     const tr = el("tr", {},
       el("th", { scope: "row" }, open),
-      el("td", { className: "num", textContent: fixed(exposedScore(labels), 2) }),
-      el("td", {}, el("span", { className: `pill ${rating === "safe" ? "ok" : "flag"}`, textContent: rating })),
-      el("td", { className: "num", textContent: fixed(proofSafety(labels), 2) }),
-      el("td", {}, hits.length ? `${kept} of ${hits.length}` : "none reported", kept ? el("span", { className: "pill flag", textContent: "acted on" }) : null),
-      el("td", {}, el("span", { className: "num", textContent: fixed(p, 4) }), " ", el("span", { className: `pill ${called === generated ? "ok" : "flag"}`, textContent: called ? "called generated" : "called real" })),
-      el("td", { textContent: KIND[image.source.kind] }),
+      cell("cortex: exposed score", { className: "num", textContent: fixed(exposedScore(labels), 2) }),
+      cell("curator: rating", {}, el("span", { className: `pill ${rating === "safe" ? "ok" : "flag"}`, textContent: rating })),
+      cell("proof: safety", { className: "num", textContent: fixed(proofSafety(labels), 2) }),
+      cell("Watermark hits", {}, hits.length ? `${kept} of ${hits.length}` : "none reported", kept ? el("span", { className: "pill flag", textContent: "acted on" }) : null),
+      cell("Score at your cutoff", {}, el("span", { className: "num", textContent: fixed(p, 4) }), " ", el("span", { className: `pill ${called === generated ? "ok" : "flag"}`, textContent: called ? "called generated" : "called real" })),
+      cell("In fact", { textContent: KIND[image.source.kind] }),
     );
     tr.dataset.id = image.id;
     tr.classList.toggle("current", image.id === state.image);
@@ -395,6 +403,8 @@ async function start() {
   renderRules();
   render();
   $("full").addEventListener("change", render);
+  $("open-call").addEventListener("click", () => $("call-dialog").showModal());
+  $("open-rules").addEventListener("click", () => $("rules-dialog").showModal());
   for (const id of ["wm-cut", "syn-cut"]) $(id).addEventListener("input", renderRules);
   for (const button of document.querySelectorAll("[data-set]")) {
     button.addEventListener("click", () => {
