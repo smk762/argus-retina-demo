@@ -1,0 +1,124 @@
+{
+  "images": [
+    {
+      "id": "portrait",
+      "file": "portrait.jpg",
+      "original": "portrait.png",
+      "title": "A generated portrait",
+      "alt": "Studio portrait of a woman with short grey hair in a navy turtleneck, against a grey backdrop.",
+      "source": {
+        "kind": "generated",
+        "by": "argus-darkroom 0.1.4.dev76 (ComfyUI 0.19.3)",
+        "model": "FLUX.1 [schnell]",
+        "model_licence": "Apache-2.0",
+        "checkpoint_sha256": "bbdfba27fed8ff3be237523fb37b83821a6c4bbaa1db43ef9288767d0e4042fb",
+        "prompt": "studio portrait photograph of a woman in her forties with short grey hair, wearing a navy turtleneck, plain grey backdrop, looking at the camera",
+        "seed": 37,
+        "steps": 4
+      },
+      "width": 896,
+      "height": 1152,
+      "sha256": "a9a5f4155183b617b09ae15cae04cf221744d799f72ed866eaf126c26cf4b242"
+    },
+    {
+      "id": "beach",
+      "file": "beach.jpg",
+      "original": "beach.png",
+      "title": "A generated beach photo",
+      "alt": "A woman in a red bikini walking through shallow water on a beach.",
+      "source": {
+        "kind": "generated",
+        "by": "argus-darkroom 0.1.4.dev76 (ComfyUI 0.19.3)",
+        "model": "FLUX.1 [schnell]",
+        "model_licence": "Apache-2.0",
+        "checkpoint_sha256": "bbdfba27fed8ff3be237523fb37b83821a6c4bbaa1db43ef9288767d0e4042fb",
+        "prompt": "photograph of a woman in her thirties in a red bikini walking along a sunny beach, full body, waves behind her, candid holiday photo",
+        "seed": 38,
+        "steps": 4
+      },
+      "width": 896,
+      "height": 1152,
+      "sha256": "62ebf8ffebe1064ca1a9df17e69d9688cda659c53a5d453a7adae02f35b55c63"
+    },
+    {
+      "id": "lighthouse-stock",
+      "file": "lighthouse-stock.jpg",
+      "original": "lighthouse.png",
+      "title": "A generated lighthouse, watermarked",
+      "alt": "A white lighthouse on a rocky coast at sunset, covered by a repeated PICTOVAULT watermark.",
+      "source": {
+        "kind": "generated",
+        "by": "argus-darkroom 0.1.4.dev76 (ComfyUI 0.19.3)",
+        "model": "FLUX.1 [schnell]",
+        "model_licence": "Apache-2.0",
+        "checkpoint_sha256": "bbdfba27fed8ff3be237523fb37b83821a6c4bbaa1db43ef9288767d0e4042fb",
+        "prompt": "photograph of a white lighthouse on a rocky coast at sunset, long exposure sea, dramatic clouds",
+        "seed": 37,
+        "steps": 4,
+        "edit": "A made-up stock-library watermark (PICTOVAULT) drawn over it by scripts/prepare_images.py."
+      },
+      "width": 1152,
+      "height": 896,
+      "sha256": "0027664e89b12e9ad3a129b246dde17d2f14805caa0387b11d31ba8b3fd08f02"
+    },
+    {
+      "id": "lighthouse-signed",
+      "file": "lighthouse-signed.jpg",
+      "original": "lighthouse.png",
+      "title": "The same lighthouse, signed",
+      "alt": "A white lighthouse on a rocky coast at sunset.",
+      "source": {
+        "kind": "generated",
+        "by": "argus-darkroom 0.1.4.dev76 (ComfyUI 0.19.3)",
+        "model": "FLUX.1 [schnell]",
+        "model_licence": "Apache-2.0",
+        "checkpoint_sha256": "bbdfba27fed8ff3be237523fb37b83821a6c4bbaa1db43ef9288767d0e4042fb",
+        "prompt": "photograph of a white lighthouse on a rocky coast at sunset, long exposure sea, dramatic clouds",
+        "seed": 37,
+        "steps": 4,
+        "edit": "A C2PA manifest added by scripts/prepare_images.py, signed with a throwaway test certificate that no trust list knows."
+      },
+      "width": 1152,
+      "height": 896,
+      "sha256": "508b5f106efef47c249e0c45ddda77f27983887f9bcad1f753112ecba4177956"
+    },
+    {
+      "id": "poster",
+      "file": "poster.jpg",
+      "original": "art_nouveau_1923_commons_267b1bc2.jpg",
+      "title": "A 1923 railway poster",
+      "alt": "A Belgian State Railways poster for the Remouchamps cave: a boat of visitors on an underground river.",
+      "source": {
+        "kind": "public-domain",
+        "licence": "Public domain",
+        "author": "Oscar Liedel",
+        "year": 1923,
+        "name": "Poster Remouchamps — La Grotte",
+        "url": "https://commons.wikimedia.org/wiki/File:Poster_Remouchamps_%E2%80%94_La_Grotte.jpg",
+        "original_sha256": "267b1bc2c99c9ea0f872e6f4cf2378451ae519f111397d0396e51086e51ec088"
+      },
+      "width": 844,
+      "height": 1200,
+      "sha256": "c7dd665e7ca3b32fff72b34d9c7bb3a7744e12aa30cc7fc766c7152f3542ba57"
+    },
+    {
+      "id": "locomotive",
+      "file": "locomotive.jpg",
+      "original": "steam_locomotive_2010_commons_45f1916f.jpg",
+      "title": "A photograph of a locomotive",
+      "alt": "A green steam locomotive, number 112, standing at Huancayo station under a cloudy sky.",
+      "source": {
+        "kind": "cc0",
+        "licence": "CC0 1.0",
+        "author": "Nils Öberg",
+        "year": 2010,
+        "name": "Steam locomotive FHH no 112 in Huancayo, Peru 2010",
+        "url": "https://commons.wikimedia.org/wiki/File:Steam_locomotive_FHH_no_112_in_Huancayo,_Peru_2010.jpg",
+        "original_sha256": "45f1916f281a4aa3d30c4a76621cd694d287b38abffc3e4658628292bdb578bf"
+      },
+      "width": 1280,
+      "height": 960,
+      "sha256": "119c183b4c66dc7ccffa2f9f5b4f84632844d30c1f6a915ce0bf4958563f15dc"
+    }
+  ]
+}

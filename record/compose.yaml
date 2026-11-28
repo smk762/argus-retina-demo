@@ -1,0 +1,55 @@
+# The published argus-retina images the tape is recorded against, on loopback ports 8230 to 8237.
+#   docker compose -f record/compose.yaml --env-file record/.env up -d
+# Four of them ship without weights (see argus-retina's README). Name yours in record/.env:
+#   WATERMARK_WEIGHTS  the YOLO11x file (argus-retina: make watermark-weights)
+#   INSIGHTFACE_ROOT   the directory that holds models/buffalo_l/
+#   MIVOLO_MODEL       mivolo_v2_d1_384.onnx (argus-curator mivolo-convert)
+#   SINGGUARD_DIR      a directory for SingGuard-4b; empty, it is fetched on first start (8.9 GB)
+# No GPU broker is configured: SingGuard and faces take no lease, so check the card has about 5 GB free.
+name: argus-retina-demo-record
+
+x-cpu: &cpu
+  restart: "no"
+
+services:
+  nudenet:
+    <<: *cpu
+    image: ghcr.io/smk762/argus-retina-nudenet:${RETINA_TAG:-0.3.0}
+    ports: ["127.0.0.1:8230:8080"]
+  erax:
+    <<: *cpu
+    image: ghcr.io/smk762/argus-retina-erax:${RETINA_TAG:-0.3.0}
+    ports: ["127.0.0.1:8231:8080"]
+  watermark:
+    <<: *cpu
+    image: ghcr.io/smk762/argus-retina-watermark:${RETINA_TAG:-0.3.0}
+    volumes:
+      - { type: bind, source: "${WATERMARK_WEIGHTS}", target: /models/watermark.pt, read_only: true, bind: { create_host_path: false } }
+    ports: ["127.0.0.1:8232:8080"]
+  ocr:
+    <<: *cpu
+    image: ghcr.io/smk762/argus-retina-ocr:${RETINA_TAG:-0.3.0}
+    ports: ["127.0.0.1:8233:8080"]
+  singguard:
+    <<: *cpu
+    image: ghcr.io/smk762/argus-retina-singguard:${RETINA_TAG:-0.3.0}
+    environment: [SINGGUARD_QUANT=4bit]
+    volumes: ["${SINGGUARD_DIR}:/models/singguard"]
+    gpus: all
+    ports: ["127.0.0.1:8234:8080"]
+  faces:
+    <<: *cpu
+    image: ghcr.io/smk762/argus-retina-faces:${RETINA_TAG:-0.3.0}
+    volumes:
+      - { type: bind, source: "${INSIGHTFACE_ROOT}", target: /models/insightface, read_only: true, bind: { create_host_path: false } }
+      - { type: bind, source: "${MIVOLO_MODEL}", target: /models/faces/mivolo_v2_d1_384.onnx, read_only: true, bind: { create_host_path: false } }
+    gpus: all
+    ports: ["127.0.0.1:8235:8080"]
+  synthetic:
+    <<: *cpu
+    image: ghcr.io/smk762/argus-retina-synthetic:${RETINA_TAG:-0.3.0}
+    ports: ["127.0.0.1:8236:8080"]
+  c2pa:
+    <<: *cpu
+    image: ghcr.io/smk762/argus-retina-c2pa:${RETINA_TAG:-0.3.0}
+    ports: ["127.0.0.1:8237:8080"]

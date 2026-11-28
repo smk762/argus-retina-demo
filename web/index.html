@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-dh-site="retina">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>argus-retina: six images through every detector</title>
+  <meta name="description" content="A recorded replay of argus-retina, the Argus suite's detector servers: six images through eight detectors of the published release, and what two callers make of the same numbers.">
+  <link rel="icon" href="brand/favicon.ico" sizes="48x48">
+  <link rel="icon" href="brand/icon.svg" type="image/svg+xml">
+  <script src="vendor/dh/dh-theme.js"></script>
+  <link rel="stylesheet" href="vendor/dh/dh-tokens.css">
+  <link rel="stylesheet" href="vendor/dh/dh-strip.css">
+  <link rel="stylesheet" href="vendor/dh/dh-badge.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#stage">Skip to the detectors</a>
+  <!-- dh-strip -->
+  <header class="top">
+    <h1>
+      <img class="mark light" src="brand/argus-mark-light.svg" alt="" width="30" height="30">
+      <img class="mark dark" src="brand/argus-mark-dark.svg" alt="" width="30" height="30">
+      argus-retina
+    </h1>
+    <p class="pitch">The Argus suite’s detector servers. An image goes in, numbers come out. What to do about them is the caller’s decision.</p>
+    <nav class="links" aria-label="Project">
+      <a href="https://github.com/smk762/argus-retina">Source</a>
+      <a href="https://github.com/smk762/argus-retina#the-contract">Contract</a>
+      <button type="button" class="btn" data-dh-theme-toggle aria-label="Dark theme">Theme</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p><span class="dh-badge">Recorded</span> Six images were sent to all eight servers of <a id="release" href="https://github.com/smk762/argus-retina/releases">argus-retina</a>.
+        Every answer below is the response body as it came back. No model runs while you browse.
+        <a href="https://github.com/smk762/argus-retina-demo#how-it-was-recorded">How it was recorded</a></p>
+    </section>
+
+    <section class="picker" aria-labelledby="picker-title">
+      <h2 id="picker-title">Pick an image</h2>
+      <div class="thumbs" id="thumbs" role="group" aria-labelledby="picker-title"></div>
+    </section>
+
+    <section class="stage" id="stage" aria-label="One image through one detector" tabindex="-1">
+      <figure class="frame">
+        <div class="canvas" id="canvas">
+          <img id="image" alt="" decoding="async">
+          <svg id="overlay" aria-hidden="true" focusable="false"></svg>
+        </div>
+        <figcaption id="credit"></figcaption>
+      </figure>
+
+      <div class="reading">
+        <div class="tablist" id="tabs" role="tablist" aria-label="Detectors"></div>
+        <div class="panel" id="panel" role="tabpanel" tabindex="0">
+          <div class="panel-body">
+            <p class="what" id="what">Loading the recording…</p>
+            <div id="result" aria-live="polite"></div>
+            <p class="caller" id="caller"></p>
+
+            <h3>The call</h3>
+            <p class="server" id="server"></p>
+            <div class="wire">
+              <div>
+                <h4>Request</h4>
+                <pre id="request" tabindex="0"></pre>
+              </div>
+              <div>
+                <h4>Response <span class="muted" id="status"></span></h4>
+                <pre id="response" tabindex="0"></pre>
+                <label class="check" id="full-row" hidden><input type="checkbox" id="full"> Show the long arrays in full</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="callers" aria-labelledby="callers-title">
+      <h2 id="callers-title">Same numbers, different rules</h2>
+      <p class="lede">Retina returned the same response to everyone. These columns are worked out in your browser from the tape,
+        with each caller’s own rule. Nothing here was decided by a retina server.</p>
+
+      <div class="knobs">
+        <div class="knob">
+          <label for="wm-cut">Watermark cutoff <output id="wm-out" for="wm-cut"></output></label>
+          <input type="range" id="wm-cut" min="0.2" max="1" step="0.01" value="0.4">
+          <p class="muted">The server reports hits from 0.2. A curator scan that looks for watermarks acts on hits of at least <code>min_conf</code>, 0.4 unless it sets another: it crops them off, or rejects the image. <button type="button" class="link" data-set="wm-cut" data-value="0.4">Back to 0.4</button></p>
+        </div>
+        <div class="knob">
+          <label for="syn-cut">Generated-image cutoff <output id="syn-out" for="syn-cut"></output></label>
+          <input type="range" id="syn-cut" min="0.01" max="0.99" step="0.01" value="0.5">
+          <p class="muted">No stage reads this score yet, so there is no caller’s cutoff to show. This one is yours. <button type="button" class="link" data-set="syn-cut" data-value="0.5">Back to 0.5</button></p>
+        </div>
+      </div>
+
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="callers-title">
+        <table id="rules">
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Image</th>
+              <th scope="colgroup" colspan="3">NudeNet’s response, read by</th>
+              <th scope="col" rowspan="2">Watermark hits at your cutoff</th>
+              <th scope="colgroup" colspan="2">Generated?</th>
+            </tr>
+            <tr>
+              <th scope="col"><a href="https://github.com/smk762/argus-cortex/blob/v0.16.1/src/argus_cortex/moderation/nudenet.py#L69-L121">cortex</a>: exposed score</th>
+              <th scope="col"><a href="https://github.com/smk762/argus-curator/blob/v0.24.0/src/argus_curator/models.py#L976-L992">curator</a>: rating</th>
+              <th scope="col"><a href="https://github.com/smk762/argus-proof/blob/v0.8.0/src/argus_proof/scoring/scorers/safety.py#L53-L59">proof</a>: safety</th>
+              <th scope="col">Score at your cutoff</th>
+              <th scope="col">In fact</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="rules-text">
+        <div>
+          <h3>One reading, two uses</h3>
+          <p>Both callers read NudeNet through argus-cortex: the highest score among five exposed classes, counting nothing under 0.2.
+            Covered classes, a bare belly and armpits are not in that number.</p>
+          <p><strong>curator</strong> turns it into a rating per image: <code>explicit</code> at 0.2 or more, else <code>suggestive</code> when a covered class
+            reaches 0.2, else <code>safe</code>. A selection can then leave ratings out.</p>
+          <p><strong>proof</strong> turns it into <code>safety = 1 − exposed</code>, one term of equal weight in an image’s composite score.
+            By default nothing vetoes on it: the covered classes that make an image <code>suggestive</code> for curator do not move proof’s number at all.</p>
+        </div>
+        <div>
+          <h3>SingGuard: the policy is the caller’s too</h3>
+          <div id="policies"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p id="foot"></p>
+  </footer>
+  <noscript><p class="noscript">The replay needs JavaScript. The <a href="https://github.com/smk762/argus-retina">repository</a> explains what argus-retina does.</p></noscript>
+</body>
+</html>

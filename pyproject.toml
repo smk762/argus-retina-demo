@@ -1,0 +1,25 @@
+[project]
+name = "argus-retina-demo"
+version = "0"
+description = "Recorded replay of argus-retina: six images through every detector of the published release"
+requires-python = ">=3.11"
+# The recorder only talks HTTP to the published images. argus-cortex is the callers' side: the named SingGuard
+# policies and the NudeNet reading both callers share. Pinned: the page quotes them.
+dependencies = ["httpx>=0.27", "argus-cortex==0.16.1"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff==0.15.16", "playwright>=1.45", "pillow>=10"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
