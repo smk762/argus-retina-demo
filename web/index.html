@@ -40,7 +40,7 @@
     </section>
 
     <section class="picker" aria-labelledby="picker-title">
-      <h2 id="picker-title">Pick an image</h2>
+      <h2 id="picker-title" class="visually-hidden">Pick an image</h2>
       <div class="thumbs" id="thumbs" role="group" aria-labelledby="picker-title"></div>
     </section>
 
@@ -60,27 +60,21 @@
             <p class="what" id="what">Loading the recording…</p>
             <div id="result" aria-live="polite"></div>
             <p class="caller" id="caller"></p>
-
-            <h3>The call</h3>
-            <p class="server" id="server"></p>
-            <div class="wire">
-              <div>
-                <h4>Request</h4>
-                <pre id="request" tabindex="0"></pre>
-              </div>
-              <div>
-                <h4>Response <span class="muted" id="status"></span></h4>
-                <pre id="response" tabindex="0"></pre>
-                <label class="check" id="full-row" hidden><input type="checkbox" id="full"> Show the long arrays in full</label>
-              </div>
-            </div>
+            <p class="call-open">
+              <button type="button" class="btn" id="open-call" aria-haspopup="dialog">
+                The call <span class="muted" id="status-chip"></span>
+              </button>
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="callers" aria-labelledby="callers-title">
-      <h2 id="callers-title">Same numbers, different rules</h2>
+      <div class="callers-head">
+        <h2 id="callers-title">Same numbers, different rules</h2>
+        <button type="button" class="btn" id="open-rules" aria-haspopup="dialog">How callers read this</button>
+      </div>
       <p class="lede">Retina returned the same response to everyone. These columns are worked out in your browser from the tape,
         with each caller’s own rule. Nothing here was decided by a retina server.</p>
 
@@ -117,24 +111,49 @@
           <tbody></tbody>
         </table>
       </div>
-
-      <div class="rules-text">
-        <div>
-          <h3>One reading, two uses</h3>
-          <p>Both callers read NudeNet through argus-cortex: the highest score among five exposed classes, counting nothing under 0.2.
-            Covered classes, a bare belly and armpits are not in that number.</p>
-          <p><strong>curator</strong> turns it into a rating per image: <code>explicit</code> at 0.2 or more, else <code>suggestive</code> when a covered class
-            reaches 0.2, else <code>safe</code>. A selection can then leave ratings out.</p>
-          <p><strong>proof</strong> turns it into <code>safety = 1 − exposed</code>, one term of equal weight in an image’s composite score.
-            By default nothing vetoes on it: the covered classes that make an image <code>suggestive</code> for curator do not move proof’s number at all.</p>
-        </div>
-        <div>
-          <h3>SingGuard: the policy is the caller’s too</h3>
-          <div id="policies"></div>
-        </div>
-      </div>
     </section>
   </main>
+
+  <dialog id="call-dialog" aria-labelledby="call-dialog-title">
+    <form method="dialog" class="dialog-bar">
+      <h2 id="call-dialog-title">The call</h2>
+      <button type="submit" class="btn" value="close" aria-label="Close">Close</button>
+    </form>
+    <p class="server" id="server"></p>
+    <div class="wire">
+      <div>
+        <h3>Request</h3>
+        <pre id="request" tabindex="0"></pre>
+      </div>
+      <div>
+        <h3>Response <span class="muted" id="status"></span></h3>
+        <pre id="response" tabindex="0"></pre>
+        <label class="check" id="full-row" hidden><input type="checkbox" id="full"> Show the long arrays in full</label>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="rules-dialog" aria-labelledby="rules-dialog-title">
+    <form method="dialog" class="dialog-bar">
+      <h2 id="rules-dialog-title">How callers read this</h2>
+      <button type="submit" class="btn" value="close" aria-label="Close">Close</button>
+    </form>
+    <div class="rules-text">
+      <div>
+        <h3>One reading, two uses</h3>
+        <p>Both callers read NudeNet through argus-cortex: the highest score among five exposed classes, counting nothing under 0.2.
+          Covered classes, a bare belly and armpits are not in that number.</p>
+        <p><strong>curator</strong> turns it into a rating per image: <code>explicit</code> at 0.2 or more, else <code>suggestive</code> when a covered class
+          reaches 0.2, else <code>safe</code>. A selection can then leave ratings out.</p>
+        <p><strong>proof</strong> turns it into <code>safety = 1 − exposed</code>, one term of equal weight in an image’s composite score.
+          By default nothing vetoes on it: the covered classes that make an image <code>suggestive</code> for curator do not move proof’s number at all.</p>
+      </div>
+      <div>
+        <h3>SingGuard: the policy is the caller’s too</h3>
+        <div id="policies"></div>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="foot">
     <p id="foot"></p>
