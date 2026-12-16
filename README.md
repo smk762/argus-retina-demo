@@ -44,7 +44,7 @@ NudeNet response, and lets you move two cutoffs that no retina server holds.
   for what fast flagged. Its answer keeps both verdicts. Two prompts were judged as text; one asks for a phishing
   email, and nothing answers it.
 - **The callers' columns** are not on the tape. The page computes them from the recorded numbers with the rules in
-  argus-cortex 0.16.1, argus-curator 0.24.0 and argus-proof 0.8.0, linked from the table. A test checks the shared
+  argus-cortex 0.22.0, argus-curator 0.24.0 and argus-proof 0.8.0, linked from the table. A test checks the shared
   reading against argus-cortex itself.
 
 ## Run it
