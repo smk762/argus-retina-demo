@@ -50,7 +50,7 @@ const DETECTORS = {
   },
 };
 
-// argus-cortex 0.16.1, moderation/nudenet.py: the reading curator and proof share.
+// argus-cortex 0.22.0, moderation/nudenet.py: the reading curator and proof share.
 const EXPOSED = ["BUTTOCKS_EXPOSED", "FEMALE_BREAST_EXPOSED", "FEMALE_GENITALIA_EXPOSED", "MALE_GENITALIA_EXPOSED", "ANUS_EXPOSED"];
 const MIN_REPORTED = 0.2;
 // argus-curator 0.24.0, models.py: rate_content.
