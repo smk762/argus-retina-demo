@@ -72,7 +72,8 @@ says about them.
 
 ## Deploy
 
-[pages.yml](.github/workflows/pages.yml) builds `out/` and uploads it to Cloudflare Pages from every `dev` commit that passed CI. It needs
+[pages.yml](.github/workflows/pages.yml) builds `out/` and uploads it to Cloudflare Pages: every `dev` commit that
+passed CI goes to staging (<https://dev.argus-retina-demo.pages.dev>), and a `v*` tag goes to production. It needs
 the repo secrets `CLOUDFLARE_API_TOKEN` (Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`, and the Pages project created once:
 `npx wrangler@3.114.0 pages project create argus-retina-demo --production-branch main`. Wrangler 4 hands that command
 to Workers and fails with "Missing entry-point"; the deploy itself runs wrangler 3 through `wrangler-action@v3`.
