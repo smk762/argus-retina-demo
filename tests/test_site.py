@@ -49,9 +49,12 @@ def test_every_image_and_detector_shows_its_recorded_response(browser, base):
             page.goto(f"{base}/#{image['id']}/{name}")
             page.reload()
             page.wait_for_selector("#rules tbody tr")
+            page.locator("#open-call").click()
+            page.wait_for_selector("#call-dialog[open]")
             page.check("#full") if page.locator("#full").is_visible() else None
             shown = json.loads(page.locator("#response").text_content())
             assert shown == image["calls"][name]["response"], (image["id"], name)
+            page.keyboard.press("Escape")
     assert problems == []  # the CSP let everything through, and nothing threw
 
 
@@ -87,6 +90,25 @@ def test_tabs_work_from_the_keyboard(browser, base):
     page.keyboard.press("End")
     assert page.locator("#tab-singguard").get_attribute("aria-selected") == "true"
     assert page.locator("#panel").get_attribute("aria-labelledby") == "tab-singguard"
+
+
+def test_the_call_opens_in_a_dialog(browser, base):
+    page, _ = open_page(browser, base, "/#portrait/faces")
+    assert page.locator("#call-dialog").get_attribute("open") is None
+    page.locator("#open-call").click()
+    assert page.locator("#call-dialog").get_attribute("open") is not None
+    assert "512" in page.locator("#response").text_content() or "numbers" in page.locator("#response").text_content()
+    page.locator("#call-dialog button[value=close]").click()
+    assert page.locator("#call-dialog").get_attribute("open") is None
+
+
+def test_how_callers_read_this_opens_in_a_dialog(browser, base):
+    page, _ = open_page(browser, base)
+    page.locator("#open-rules").click()
+    assert page.locator("#rules-dialog").get_attribute("open") is not None
+    assert page.locator("#policies li").count() >= 2
+    page.keyboard.press("Escape")
+    assert page.locator("#rules-dialog").get_attribute("open") is None
 
 
 @pytest.mark.parametrize("width", [320, 390, 1280])

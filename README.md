@@ -2,7 +2,7 @@
 
 A recorded replay of [argus-retina](https://github.com/smk762/argus-retina), the Argus suite's detector servers: six
 images through all eight servers of a published release, shown with the request and the response of every call. It is a
-static page. No model runs while you browse.
+static page, at <https://retina.dragonhound.dev>. No model runs while you browse.
 
 The point it makes: retina only senses. Each server returns scores, boxes, a manifest or a verdict against a policy the
 caller wrote. The second half of the page works out, in the browser, what curator and proof each make of the same
@@ -44,7 +44,7 @@ NudeNet response, and lets you move two cutoffs that no retina server holds.
   for what fast flagged. Its answer keeps both verdicts. Two prompts were judged as text; one asks for a phishing
   email, and nothing answers it.
 - **The callers' columns** are not on the tape. The page computes them from the recorded numbers with the rules in
-  argus-cortex 0.16.1, argus-curator 0.24.0 and argus-proof 0.8.0, linked from the table. A test checks the shared
+  argus-cortex 0.22.0, argus-curator 0.24.0 and argus-proof 0.8.0, linked from the table. A test checks the shared
   reading against argus-cortex itself.
 
 ## Run it
@@ -72,9 +72,14 @@ says about them.
 
 ## Deploy
 
-[pages.yml](.github/workflows/pages.yml) builds `out/` and uploads it to Cloudflare Pages on a push to `main`. It needs
+[pages.yml](.github/workflows/pages.yml) builds `out/` and uploads it to Cloudflare Pages from every `dev` commit that passed CI. It needs
 the repo secrets `CLOUDFLARE_API_TOKEN` (Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`, and the Pages project created once:
-`npx wrangler pages project create argus-retina-demo --production-branch main`.
+`npx wrangler@3.114.0 pages project create argus-retina-demo --production-branch main`. Wrangler 4 hands that command
+to Workers and fails with "Missing entry-point"; the deploy itself runs wrangler 3 through `wrangler-action@v3`.
+
+The page is served at <https://retina.dragonhound.dev>. That domain is attached under the project's Custom domains,
+with a proxied CNAME `retina` → `argus-retina-demo.pages.dev` in the dragonhound.dev zone. The zone has a wildcard
+record, so a name without its own CNAME resolves somewhere else.
 
 ## Licence
 
