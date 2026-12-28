@@ -2,7 +2,7 @@
 name = "argus-retina-demo"
 version = "0"
 description = "Recorded replay of argus-retina: six images through every detector of the published release"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 # The recorder only talks HTTP to the published images. argus-cortex is the callers' side: the named SingGuard
 # policies and the NudeNet reading both callers share. Pinned: the page quotes them.
 dependencies = ["httpx>=0.27", "argus-cortex==0.22.0"]
